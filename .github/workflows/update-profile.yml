@@ -1,16 +1,9 @@
-name: Update Custom Profile SVGs
+name: Update Custom Profile SVGs (Legacy)
 
+# Disabled scheduled runs: README.md now uses live third-party GitHub analytics APIs.
+# Trigger manually via workflow_dispatch if legacy static SVGs in public/svgs/ need regeneration.
 on:
-  schedule:
-    # Run once daily at night (00:00 BST / 18:00 UTC)
-    - cron: '0 18 * * *'
   workflow_dispatch:
-  push:
-    branches:
-      - main
-      - master
-    paths:
-      - 'scripts/**'
 
 jobs:
   generate-cards:

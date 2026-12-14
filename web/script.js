@@ -1,4 +1,4 @@
-// Interactive AI Terminal Logic for Salman Toha's Hub
+// Interactive Companion Terminal Logic for Salman Toha's Hub
 document.addEventListener('DOMContentLoaded', () => {
   const shellInput = document.getElementById('shell-input');
   const shellOutput = document.getElementById('shell-output');
@@ -7,34 +7,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const commands = {
     help: `Available Commands:
-  • about     - View Salman's bio and architecture expertise
-  • skills    - List top tech stack, MERN, and AI mastery
-  • stats     - Show self-hosted GitHub statistics
-  • contact   - Get direct email and social profiles
+  • about     - View Salman's bio, NRAT Labs & engineering focus
+  • skills    - List full-stack, Rust, DevOps, AI & IoT arsenal
+  • projects  - Highlight flagship open-source & client platforms
+  • stats     - View GitHub analytics & portfolio links
+  • contact   - Get direct email, portfolio & social profiles
   • clear     - Clear the terminal screen`,
-    
-    about: `[SALMAN TOHA - FULL STACK & AI ARCHITECT]
-Salman Toha is an innovative engineer based in Dhaka, Bangladesh 🇧🇩.
-He specializes in building complex, high-concurrency web & mobile apps using MERN Stack, React Native, and robust DevOps CI/CD pipelines. Currently expanding deep architectural capabilities in TypeScript and scalable Server Management.`,
 
-    skills: `[CORE COMPETENCIES & TECH STACK]
-⚡ Frontend/Mobile: React.js, Next.js, TypeScript, React Native, TailwindCSS/DaisyUI
-🔥 Backend/DB:      Node.js, Express.js, MongoDB, MySQL, Firebase, REST/GraphQL
-🚀 DevOps/Cloud:    Docker, Linux/KVM/QEMU, Nginx, PM2 CI/CD, Vercel/Netlify
-🧠 AI & Data:       Python, TensorFlow, PyTorch, Pandas, MLflow`,
+    about: `[SALMAN TOHA - FULL STACK & DEVOPS ENGINEER · CO-FOUNDER @ NRAT LABS]
+Based in Dhaka, Bangladesh (UTC+6), working remote-first worldwide.
+• Co-Founder at NRAT Labs (2026–Present): Shipping production web apps, storefronts, Docker infrastructure, and n8n/MCP automation.
+• Former Executive Frontend at Pixelora Studio (Apr–Dec 2026): Led custom frontend development with React, Next.js, TypeScript, GSAP & Headless CMS.
+• Systems & HomeLab: Building native Rust apps (Glyph, Rustcord) and operating Proxmox/Docker/Cloudflare self-hosted infrastructure.
+• Education: BSc in Computer Science & Engineering, Daffodil International University (2022–2026).`,
 
-    stats: `[GITHUB SELF-HOSTED STATS ENGINE]
-✨ Profile Views:   681+ (Live Tracker)
-⭐ Total Stars:     38+ across repositories
-🚀 Total Commits:   790+ commits in 2026
-🔥 Current Streak:  Active daily commit streak
-🏆 Top Languages:   JavaScript (43.8%), TypeScript (34.0%), HTML/CSS`,
+    skills: `[TECHNICAL ARSENAL & STACK]
+⚡ Frontend & CMS:   React 19, Next.js, TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, Zustand, GSAP, Three.js, Wix/Shopify Headless
+🔥 Backend & Rust:   Node.js, Express, Rust (Tokio, Axum, SQLx), PostgreSQL, Prisma, MongoDB, Redis/Valkey, GraphQL, Socket.IO, Stripe
+📱 Mobile & Desktop: React Native, Expo SDK, Kotlin, iced, egui, Ratatui, Tauri, Electron
+🚀 DevOps & HomeLab: Docker Compose, Proxmox/KVM, Linux, Nginx, Caddy, Cloudflare Tunnels, Tailscale, WireGuard, GitHub Actions
+🤖 AI & Automation:  n8n Workflows, MCP Servers, Claude/OpenAI APIs, Ollama, RAG, Playwright E2E, Vitest
+🔌 IoT & Embedded:   ESP32, Arduino, Raspberry Pi, MQTT, OpenCV, Home Assistant`,
+
+    projects: `[SELECTED WORK & OPEN SOURCE]
+• Glyph (Rust / iced / Tokio / russh / MCP): Native SSH client, SFTP browser, tunnel manager & encrypted vault
+• Rustcord (Rust / Axum / PostgreSQL / egui): Self-hosted chat and voice server with native desktop client
+• NRAT Labs Client Platforms: Prestige HCS, Elite Teen Counseling, Cuply, 1of1hx, Procrastinating.com, House & Paw
+• Explore all 33+ projects at: https://toha.nratlabs.com/`,
+
+    stats: `[GITHUB ANALYTICS]
+Powered by third-party live APIs (github-profile-summary-cards, github-readme-stats, streak-stats & ghchart):
+• Profile: https://github.com/TheLunatic1
+• Portfolio Activity & Snake Graph: https://toha.nratlabs.com/`,
 
     contact: `[CONNECT WITH SALMAN]
+🌐 Portfolio:  https://toha.nratlabs.com/
+🚀 Studio:     https://www.nratlabs.com/
 📧 Email:      ishrak1846@gmail.com
+📱 WhatsApp:   https://wa.me/8801780106916
 🐙 GitHub:     https://github.com/TheLunatic1
-🌐 Portfolio:  https://salmantoha.vercel.app/
-💼 LinkedIn:   https://www.linkedin.com/in/salman-toha/`
+💼 LinkedIn:   https://www.linkedin.com/in/salman-toha/
+𝕏  Twitter/X:  https://x.com/SalmanToha_`
   };
 
   shellInput.addEventListener('keydown', (e) => {
@@ -44,12 +57,10 @@ He specializes in building complex, high-concurrency web & mobile apps using MER
 
       if (!inputVal) return;
 
-      // Echo input
       const echoEl = document.createElement('p');
-      echoEl.innerHTML = `<span class="prompt-symbol">toha@ai-terminal:~$</span> ${inputVal}`;
+      echoEl.innerHTML = `<span class="prompt-symbol">salman@nratlabs:~$</span> ${inputVal.replace(/</g, '&lt;').replace(/>/g, '&gt;')}`;
       shellOutput.appendChild(echoEl);
 
-      // Handle commands
       if (inputVal === 'clear') {
         shellOutput.innerHTML = `<p class="sys-msg">Terminal cleared. Type <span class="cmd-highlight">help</span> for commands.</p>`;
         return;
@@ -61,12 +72,10 @@ He specializes in building complex, high-concurrency web & mobile apps using MER
       responseEl.textContent = responseText;
       shellOutput.appendChild(responseEl);
 
-      // Auto scroll to bottom
       shellOutput.scrollTop = shellOutput.scrollHeight;
     }
   });
 
-  // Keep focus on terminal click
   document.querySelector('.interactive-shell').addEventListener('click', () => {
     shellInput.focus();
   });
